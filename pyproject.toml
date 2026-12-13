@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "figma-gen"
+version = "0.1.0"
+description = "Генератор дизайн-системы из локального файла Figma: токены, стили, компоненты."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# современные .fig сжаты Zstandard; в Python 3.14+ он есть в стандартной библиотеке
+dependencies = ["zstandard>=0.22; python_version < '3.14'"]
+
+[project.scripts]
+figma-gen = "figma_gen.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/figma_gen"]
